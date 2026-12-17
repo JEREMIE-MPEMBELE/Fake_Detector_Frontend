@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FakeDetector — Analyse d'articles en français</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1>FakeDetector</h1>
+      <p class="subtitle">
+        Outil d'analyse et de vérification automatique de la fiabilité des contenus textuels en français.
+      </p>
+    </header>
+
+    <section class="card">
+      <label for="newsInput" class="label">Texte ou extrait à analyser</label>
+      <textarea
+        id="newsInput"
+        rows="7"
+        placeholder="Colle ici un titre, un paragraphe ou un article en français... (Astuce : Ctrl + Entrée pour lancer)"
+      ></textarea>
+
+      <div class="meta-bar">
+        <span id="charCount" class="char-count">0 caractère</span>
+        <div class="actions">
+          <button id="clearBtn" type="button" class="btn secondary">Effacer</button>
+          <button id="analyzeBtn" type="button" class="btn primary">Analyser le texte</button>
+        </div>
+      </div>
+
+      <section id="resultBox" class="result hidden" aria-live="polite">
+        <div class="result-header">
+          <div id="predictionBadge" class="badge"></div>
+          <span id="confidenceText" class="confidence"></span>
+        </div>
+
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-labels">
+              <span>Real (Fiable)</span>
+              <span id="realPercent">0.00 %</span>
+            </div>
+            <div class="progress-track">
+              <div id="realBar" class="progress-fill real" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-labels">
+              <span>Fake (Intox)</span>
+              <span id="fakePercent">0.00 %</span>
+            </div>
+            <div class="progress-track">
+              <div id="fakeBar" class="progress-fill fake" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p id="errorBox" class="error hidden" role="alert"></p>
+    </section>
+
+    <footer class="footer">
+      Réalisé par <strong>Jérémie Mpembele</strong>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
